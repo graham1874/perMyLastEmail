@@ -1,6 +1,8 @@
 // Game rules (task 1). Tune these numbers during playtesting.
 
-export type Difficulty = 'easy' | 'medium' | 'hard'
+/** Problem difficulty, easiest first. Each rank gets its own level (see RANKS). */
+export const DIFFICULTIES = ['easy', 'medium', 'tricky', 'hard', 'expert', 'legendary'] as const
+export type Difficulty = (typeof DIFFICULTIES)[number]
 
 export interface Rank {
   title: string
@@ -24,10 +26,10 @@ export const RANKS: Rank[] = [
   { title: 'Intern', swagRequired: 0, difficulty: 'easy' },
   { title: 'Junior Developer', swagRequired: 3, difficulty: 'easy' },
   { title: 'Senior Developer', swagRequired: 8, difficulty: 'medium' },
-  { title: 'Engineering Manager', swagRequired: 15, difficulty: 'medium' },
+  { title: 'Engineering Manager', swagRequired: 15, difficulty: 'tricky' },
   { title: 'Director of Synergy', swagRequired: 25, difficulty: 'hard' },
-  { title: 'VP of Circling Back', swagRequired: 40, difficulty: 'hard' },
-  { title: 'CTO', swagRequired: 60, difficulty: 'hard' },
+  { title: 'VP of Circling Back', swagRequired: 40, difficulty: 'expert' },
+  { title: 'CTO', swagRequired: 60, difficulty: 'legendary' },
 ]
 
 export const DRINKS: Drink[] = [
@@ -40,7 +42,15 @@ export const DRINKS: Drink[] = [
 ]
 
 /** Swag awarded per solved problem, by difficulty. */
-export const SWAG_REWARD: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 }
+// Harder problems pay more, so each rank takes about four tickets to clear.
+export const SWAG_REWARD: Record<Difficulty, number> = {
+  easy: 1,
+  medium: 2,
+  tricky: 3,
+  hard: 4,
+  expert: 5,
+  legendary: 6,
+}
 
 /**
  * What happens when the caffeine timer hits zero: you "crash" and lose

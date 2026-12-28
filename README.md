@@ -17,7 +17,8 @@ npm test        # game-logic tests
 
 - `client/` – React + TypeScript + Vite game (Tailwind, Zustand, CodeMirror)
   - `src/game/config.ts` – the rules: ranks, swag thresholds, drinks, timers
-  - `src/game/problems.ts` – tickets (problems) and their tests
+  - `src/game/problems.json` – tickets (problems) and their tests; edit this to add or change problems
+  - `src/game/problems.ts` – problem types and how a ticket is picked
   - `src/game/runner*.ts` – runs player code in a Web Worker with a time limit
   - `src/game/store.ts` – game state, saved in the browser
 - `server/` – (coming) Express + PostgreSQL/Prisma, Google & LinkedIn login,

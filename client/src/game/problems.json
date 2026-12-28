@@ -1,0 +1,381 @@
+[
+  {
+    "id": "backwards-email",
+    "title": "The Backwards Email",
+    "difficulty": "easy",
+    "story": "From: Your Boss\nSubject: RE: RE: FW: urgent\n\nPer my last email, the new mail server sends everything backwards. Write reverseEmail(text) so I can read my messages. This should have been done yesterday.",
+    "functionName": "reverseEmail",
+    "starterCode": "function reverseEmail(text) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": ["gniteem"], "expected": "meeting" },
+      { "args": ["!kcab elcric"], "expected": "circle back!" },
+      { "args": [""], "expected": "" }
+    ],
+    "swagItem": "Lanyard with a slightly wrong company logo"
+  },
+  {
+    "id": "meeting-overlap",
+    "title": "Calendar Tetris",
+    "difficulty": "easy",
+    "story": "From: Executive Assistant\nSubject: Quick sync?\n\nThe VP has meetings as [start, end] hours. Write countHoursBooked(meetings) returning how many distinct hours are booked. Meetings may overlap. They always do.",
+    "functionName": "countHoursBooked",
+    "starterCode": "function countHoursBooked(meetings) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [[[9, 10]]], "expected": 1 },
+      { "args": [[[9, 11], [10, 12]]], "expected": 3 },
+      { "args": [[[9, 10], [13, 15]]], "expected": 3 },
+      { "args": [[]], "expected": 0 }
+    ],
+    "swagItem": "Stress ball shaped like a Gantt chart"
+  },
+  {
+    "id": "buzzword-bingo",
+    "title": "Buzzword Bingo",
+    "difficulty": "easy",
+    "story": "From: HR\nSubject: Culture survey results\n\nWrite topBuzzword(words) that returns the most frequently used word. If there is a tie, return the one that appeared first.",
+    "functionName": "topBuzzword",
+    "starterCode": "function topBuzzword(words) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [["synergy", "leverage", "synergy"]], "expected": "synergy" },
+      { "args": [["pivot", "align", "align", "pivot"]], "expected": "pivot" },
+      { "args": [["bandwidth"]], "expected": "bandwidth" }
+    ],
+    "swagItem": "Fleece vest (company-branded, size XXS only)"
+  },
+  {
+    "id": "reply-all-depth",
+    "title": "How Deep Does It Go",
+    "difficulty": "easy",
+    "story": "From: IT Helpdesk\nSubject: RE: FW: RE: RE: mailbox full\n\nWe need to know how many times a thread has been replied to. Write countReplies(subject) returning how many \"RE:\" prefixes sit at the start of the subject. \"FW:\" prefixes can be mixed in among them and don't count. Case doesn't matter. Stop at the first word that isn't a prefix.",
+    "functionName": "countReplies",
+    "starterCode": "function countReplies(subject) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": ["RE: RE: FW: RE: lunch?"], "expected": 3 },
+      { "args": ["Re: re: Q3 numbers"], "expected": 2 },
+      { "args": ["RE: FW: RE: Where are: the TPS reports"], "expected": 2 },
+      { "args": ["Welcome aboard!"], "expected": 0 }
+    ],
+    "swagItem": "Mouse pad that says \"Inbox Zero Hero\""
+  },
+  {
+    "id": "caps-lock",
+    "title": "Is Legal Yelling At Me",
+    "difficulty": "easy",
+    "story": "From: Compliance Bot\nSubject: Tone policing initiative\n\nWrite isYelling(message) that returns true when the message contains at least one letter and every letter in it is uppercase.",
+    "functionName": "isYelling",
+    "starterCode": "function isYelling(message) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": ["PER MY LAST EMAIL!!!"], "expected": true },
+      { "args": ["ok sounds good"], "expected": false },
+      { "args": ["FYI: see attached"], "expected": false },
+      { "args": ["404 500 503"], "expected": false },
+      { "args": ["WHY IS PROD DOWN?"], "expected": true }
+    ],
+    "swagItem": "Noise-cancelling headphones (one ear works)"
+  },
+  {
+    "id": "signature-stripper",
+    "title": "Signature Stripper",
+    "difficulty": "easy",
+    "story": "From: Storage Team\nSubject: Email signatures are 40% of our disk usage\n\nWrite stripSignature(email) that returns everything before the first line that is just \"--\" (ignore spaces around it). Don't include the newline right before that line. No \"--\" line? Return the email unchanged.",
+    "functionName": "stripSignature",
+    "starterCode": "function stripSignature(email) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": ["Hi team,\nSee attached.\n--\nBob\nVP of Things"], "expected": "Hi team,\nSee attached." },
+      { "args": ["Thanks!\n-- \nSent from my fridge"], "expected": "Thanks!" },
+      { "args": ["No signature here"], "expected": "No signature here" },
+      { "args": ["--\nInspirational quote of the day"], "expected": "" }
+    ],
+    "swagItem": "Email signature with a 2MB animated logo"
+  },
+  {
+    "id": "meeting-minutes",
+    "title": "Death by Meetings",
+    "difficulty": "easy",
+    "story": "From: Productivity Consultant\nSubject: Time audit\n\nEach meeting is a string like \"09:00-09:30\". Write totalMeetingMinutes(meetings) returning the total minutes spent in meetings. Meetings never cross midnight, and you can assume they don't overlap.",
+    "functionName": "totalMeetingMinutes",
+    "starterCode": "function totalMeetingMinutes(meetings) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [["09:00-09:30", "13:15-14:00"]], "expected": 75 },
+      { "args": [["23:00-23:59"]], "expected": 59 },
+      { "args": [[]], "expected": 0 }
+    ],
+    "swagItem": "\"I survived the all-hands\" T-shirt"
+  },
+  {
+    "id": "expense-report",
+    "title": "Expense Report",
+    "difficulty": "easy",
+    "story": "From: Finance\nSubject: Q4 reimbursements\n\nWrite totalExpenses(amounts) that adds up the dollar amounts and rounds to the nearest cent. Negative amounts are \"refunds\" someone typed in to game the system: ignore them.",
+    "functionName": "totalExpenses",
+    "starterCode": "function totalExpenses(amounts) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [[12.5, 3.25]], "expected": 15.75 },
+      { "args": [[0.1, 0.2]], "expected": 0.3 },
+      { "args": [[40, -1000, 2.99]], "expected": 42.99 },
+      { "args": [[]], "expected": 0 }
+    ],
+    "swagItem": "Branded water bottle (lid sold separately)"
+  },
+  {
+    "id": "acronym",
+    "title": "TLA Generator",
+    "difficulty": "easy",
+    "story": "From: Strategy Office\nSubject: New initiative naming\n\nNothing is official until it has an acronym. Write makeAcronym(phrase) that returns the uppercased first letter of every word. Words are separated by spaces or hyphens.",
+    "functionName": "makeAcronym",
+    "starterCode": "function makeAcronym(phrase) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": ["Key Performance Indicator"], "expected": "KPI" },
+      { "args": ["return on investment"], "expected": "ROI" },
+      { "args": ["Best-in-Class Solutions"], "expected": "BICS" }
+    ],
+    "swagItem": "Sticker pack of acronyms nobody can define"
+  },
+  {
+    "id": "sort-versions",
+    "title": "Release Notes Chaos",
+    "difficulty": "medium",
+    "story": "From: Release Manager\nSubject: Why is 1.10 listed before 1.2??\n\nWrite sortVersions(versions) that sorts version strings like \"1.2.10\" in ascending order, comparing each part as a number. Every version has exactly three parts.",
+    "functionName": "sortVersions",
+    "starterCode": "function sortVersions(versions) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [["1.10.0", "1.2.0", "1.2.10", "1.2.9"]], "expected": ["1.2.0", "1.2.9", "1.2.10", "1.10.0"] },
+      { "args": [["2.0.0", "0.9.9", "10.0.0"]], "expected": ["0.9.9", "2.0.0", "10.0.0"] },
+      { "args": [["3.1.4"]], "expected": ["3.1.4"] }
+    ],
+    "swagItem": "Mug that says \"Works on my machine v2.0.1-beta\""
+  },
+  {
+    "id": "workdays",
+    "title": "PTO Request",
+    "difficulty": "medium",
+    "story": "From: HR Portal\nSubject: Your PTO request needs a day count\n\nWrite workdaysBetween(start, end) that counts the weekdays (Monday to Friday) from start to end, both included. Dates are \"YYYY-MM-DD\" strings and start is never after end. No, holidays don't count as days off. Nice try.",
+    "functionName": "workdaysBetween",
+    "starterCode": "function workdaysBetween(start, end) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": ["2026-12-21", "2026-12-25"], "expected": 5 },
+      { "args": ["2026-12-26", "2026-12-27"], "expected": 0 },
+      { "args": ["2026-12-24", "2026-12-24"], "expected": 1 },
+      { "args": ["2026-12-18", "2027-01-04"], "expected": 12 }
+    ],
+    "swagItem": "Out-of-office autoresponder that never turns off"
+  },
+  {
+    "id": "standup-compress",
+    "title": "Standup Summarizer",
+    "difficulty": "medium",
+    "story": "From: Scrum Master\nSubject: Standup notes are too long\n\nWrite compressStandup(updates) that collapses runs of the same update in a row into one entry like \"blocked x3\". An update that appears once in a row stays as it is.",
+    "functionName": "compressStandup",
+    "starterCode": "function compressStandup(updates) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [["blocked", "blocked", "blocked", "done"]], "expected": ["blocked x3", "done"] },
+      { "args": [["wip", "done", "wip"]], "expected": ["wip", "done", "wip"] },
+      { "args": [["wip", "wip", "blocked", "blocked"]], "expected": ["wip x2", "blocked x2"] },
+      { "args": [[]], "expected": [] }
+    ],
+    "swagItem": "Sticky notes in seven shades of yellow"
+  },
+  {
+    "id": "merge-meetings",
+    "title": "Calendar Consolidation",
+    "difficulty": "tricky",
+    "story": "From: Chief of Staff\nSubject: The VP's calendar is unreadable\n\nWrite mergeMeetings(meetings) that takes [start, end] pairs in any order and merges any that overlap or touch. Return the merged blocks sorted by start time.",
+    "functionName": "mergeMeetings",
+    "starterCode": "function mergeMeetings(meetings) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [[[13, 14], [9, 10], [9.5, 11]]], "expected": [[9, 11], [13, 14]] },
+      { "args": [[[9, 10], [10, 11]]], "expected": [[9, 11]] },
+      { "args": [[[9, 17], [10, 11], [12, 13]]], "expected": [[9, 17]] },
+      { "args": [[]], "expected": [] }
+    ],
+    "swagItem": "Desk calendar with every day already booked"
+  },
+  {
+    "id": "balanced-formula",
+    "title": "Spreadsheet Surgery",
+    "difficulty": "tricky",
+    "story": "From: Finance\nSubject: The forecast model won't open\n\nSomeone hand-edited the formulas again. Write isBalanced(formula) that returns true when every (, [ and { is closed by the matching bracket in the right order. Ignore every other character.",
+    "functionName": "isBalanced",
+    "starterCode": "function isBalanced(formula) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": ["=SUM((A1+B2)*[C3])"], "expected": true },
+      { "args": ["=IF(A1>{0},1"], "expected": false },
+      { "args": ["=MAX(A1))("], "expected": false },
+      { "args": ["=([A1)]"], "expected": false },
+      { "args": [""], "expected": true }
+    ],
+    "swagItem": "Calculator watch, formula-ready"
+  },
+  {
+    "id": "org-chart-depth",
+    "title": "Flatten the Org",
+    "difficulty": "tricky",
+    "story": "From: Board of Directors\nSubject: Too many layers of management\n\nThe org chart maps each manager to a list of direct reports. Write orgChartDepth(chart, ceo) returning how many levels the org has, counting the CEO as level 1. Anyone missing from the chart has no reports.",
+    "functionName": "orgChartDepth",
+    "starterCode": "function orgChartDepth(chart, ceo) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [{ "ceo": ["cfo", "cto"], "cto": ["lead"], "lead": ["intern"] }, "ceo"], "expected": 4 },
+      { "args": [{ "ceo": ["a", "b", "c"] }, "ceo"], "expected": 2 },
+      { "args": [{}, "ceo"], "expected": 1 }
+    ],
+    "swagItem": "Org chart poster (already out of date)"
+  },
+  {
+    "id": "meeting-rooms",
+    "title": "Conference Room Wars",
+    "difficulty": "hard",
+    "story": "From: Facilities\nSubject: Stop squatting in Room 4B\n\nWrite minRooms(meetings) returning the fewest rooms needed so no two meetings share a room at the same time. Each meeting is [start, end]. A meeting ending at 10 frees its room for one starting at 10.",
+    "functionName": "minRooms",
+    "starterCode": "function minRooms(meetings) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [[[9, 10], [10, 11]]], "expected": 1 },
+      { "args": [[[9, 12], [10, 11], [11, 13]]], "expected": 2 },
+      { "args": [[[1, 5], [2, 6], [3, 7]]], "expected": 3 },
+      { "args": [[]], "expected": 0 }
+    ],
+    "swagItem": "\"Room booked\" sign you can hang anywhere"
+  },
+  {
+    "id": "approval-chain",
+    "title": "Approval Chain",
+    "difficulty": "hard",
+    "story": "From: Procurement\nSubject: Who signs first?\n\nEach person maps to the people who must approve before they can. Every person is a key. Write approvalOrder(rules) returning an order where everyone comes after their prerequisites. When several people could go next, pick the alphabetically first. If the rules loop forever, return null and escalate.",
+    "functionName": "approvalOrder",
+    "starterCode": "function approvalOrder(rules) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [{ "legal": ["manager"], "manager": [], "vp": ["legal", "manager"] }], "expected": ["manager", "legal", "vp"] },
+      { "args": [{ "b": [], "a": [], "c": ["a"] }], "expected": ["a", "b", "c"] },
+      { "args": [{ "a": ["b"], "b": ["a"] }], "expected": null },
+      { "args": [{}], "expected": [] }
+    ],
+    "swagItem": "Rubber stamp that says \"APPROVED (pending approval)\""
+  },
+  {
+    "id": "fewest-forwards",
+    "title": "Six Degrees of FW:",
+    "difficulty": "hard",
+    "story": "From: The Intern\nSubject: how did this reach me\n\nThe map shows who forwards mail to whom. Write fewestForwards(graph, from, to) returning the fewest forwards needed to get an email from one person to another. Return 0 if they're the same person, and -1 if it can never reach them. Not everyone is a key in the map.",
+    "functionName": "fewestForwards",
+    "starterCode": "function fewestForwards(graph, from, to) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [{ "boss": ["vp", "you"], "vp": ["cto"], "cto": ["intern"], "you": ["intern"] }, "boss", "intern"], "expected": 2 },
+      { "args": [{ "boss": ["vp"], "vp": ["cto"], "cto": ["intern"] }, "boss", "intern"], "expected": 3 },
+      { "args": [{ "boss": ["vp"], "vp": ["boss"] }, "boss", "intern"], "expected": -1 },
+      { "args": [{}, "you", "you"], "expected": 0 }
+    ],
+    "swagItem": "Chain-letter keychain"
+  },
+  {
+    "id": "budget-cuts",
+    "title": "Budget Cuts",
+    "difficulty": "expert",
+    "story": "From: CFO\nSubject: Do more with less\n\nEach project is [cost, value]. Write maxValue(projects, budget) returning the most total value you can fund without going over budget. Each project is funded fully or not at all.",
+    "functionName": "maxValue",
+    "starterCode": "function maxValue(projects, budget) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [[[10, 60], [20, 100], [30, 120]], 50], "expected": 220 },
+      { "args": [[[1, 1], [3, 4], [4, 5], [5, 7]], 7], "expected": 9 },
+      { "args": [[[5, 10]], 4], "expected": 0 },
+      { "args": [[], 100], "expected": 0 }
+    ],
+    "swagItem": "Half a pizza from the budget meeting"
+  },
+  {
+    "id": "track-changes",
+    "title": "Track Changes",
+    "difficulty": "expert",
+    "story": "From: Legal\nSubject: Redline review\n\nWrite editDistance(a, b) returning the fewest single-character insertions, deletions or substitutions needed to turn a into b. Legal bills by the edit.",
+    "functionName": "editDistance",
+    "starterCode": "function editDistance(a, b) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": ["kitten", "sitting"], "expected": 3 },
+      { "args": ["synergy", "energy"], "expected": 2 },
+      { "args": ["", "nda"], "expected": 3 },
+      { "args": ["same", "same"], "expected": 0 }
+    ],
+    "swagItem": "Red pen, lawyer-grade"
+  },
+  {
+    "id": "free-slot",
+    "title": "Find a Time That Works",
+    "difficulty": "expert",
+    "story": "From: Everyone\nSubject: Does anyone have 30 minutes this week?\n\nTimes are minutes since midnight. calendars is a list of people's busy blocks, each [start, end]. Write firstFreeSlot(calendars, duration, dayStart, dayEnd) returning the earliest start time when everyone is free for duration minutes, ending by dayEnd. Return -1 if there's no such time.",
+    "functionName": "firstFreeSlot",
+    "starterCode": "function firstFreeSlot(calendars, duration, dayStart, dayEnd) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [[[[540, 600]], [[570, 660]]], 30, 540, 1020], "expected": 660 },
+      { "args": [[[[540, 600], [630, 700]]], 30, 540, 1020], "expected": 600 },
+      { "args": [[[[540, 1000]]], 30, 540, 1020], "expected": -1 },
+      { "args": [[[[600, 700]], [[480, 560]]], 30, 540, 1020], "expected": 560 },
+      { "args": [[], 60, 540, 1020], "expected": 540 }
+    ],
+    "swagItem": "Scheduling poll with zero responses"
+  },
+  {
+    "id": "formula-engine",
+    "title": "Build Our Own Excel",
+    "difficulty": "legendary",
+    "story": "From: CTO's Golf Buddy\nSubject: Why are we paying for spreadsheets?\n\nWrite evaluate(expression) that calculates an arithmetic expression with numbers, + - * /, and parentheses. * and / go before + and -, and operators of the same kind go left to right. Spaces may appear anywhere. No eval(), no new Function(). The auditors are watching.",
+    "functionName": "evaluate",
+    "starterCode": "function evaluate(expression) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": ["2+3*4"], "expected": 14 },
+      { "args": ["(2+3)*4"], "expected": 20 },
+      { "args": ["10 / 4"], "expected": 2.5 },
+      { "args": ["2*(3+(4-1))"], "expected": 12 },
+      { "args": ["8-3-2"], "expected": 3 },
+      { "args": ["100/10/5"], "expected": 2 }
+    ],
+    "swagItem": "Corner office with no windows"
+  },
+  {
+    "id": "mail-filter",
+    "title": "Spam Filter Rewrite",
+    "difficulty": "legendary",
+    "story": "From: Security\nSubject: The spam filter is a regex nobody understands\n\nWrite matchesFilter(pattern, address) returning true when the whole address matches the pattern. * matches any run of characters, including none. ? matches exactly one character. Everything else must match exactly. No regular expressions this time.",
+    "functionName": "matchesFilter",
+    "starterCode": "function matchesFilter(pattern, address) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": ["*@corp.com", "bob@corp.com"], "expected": true },
+      { "args": ["b?b@*", "bob@vendor.io"], "expected": true },
+      { "args": ["*@corp.com", "bob@corp.com.evil"], "expected": false },
+      { "args": ["a*b*c", "axxbyyc"], "expected": true },
+      { "args": ["a*b*c", "acb"], "expected": false },
+      { "args": ["*", ""], "expected": true },
+      { "args": ["?", ""], "expected": false }
+    ],
+    "swagItem": "Firewall-themed lunchbox"
+  },
+  {
+    "id": "career-streak",
+    "title": "Performance Review Archaeology",
+    "difficulty": "legendary",
+    "story": "From: Board of Directors\nSubject: Your promotion case\n\nscores holds your quarterly performance scores in order. Write longestRise(scores) returning the length of the longest list of quarters, kept in order but not necessarily back to back, where each score is strictly higher than the one before.",
+    "functionName": "longestRise",
+    "starterCode": "function longestRise(scores) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [[10, 9, 2, 5, 3, 7, 101, 18]], "expected": 4 },
+      { "args": [[1, 2, 3]], "expected": 3 },
+      { "args": [[5, 5, 5]], "expected": 1 },
+      { "args": [[3, 1, 2, 1, 4, 2, 5]], "expected": 4 },
+      { "args": [[]], "expected": 0 }
+    ],
+    "swagItem": "Golden parachute (chocolate)"
+  },
+  {
+    "id": "cubicle-clusters",
+    "title": "Return to Office",
+    "difficulty": "legendary",
+    "story": "From: Real Estate Committee\nSubject: Floor plan audit\n\nThe floor plan is a list of strings where \"#\" is an occupied desk and \".\" is empty. Write countClusters(floor) returning how many separate groups of occupied desks there are. Desks are in the same group if they touch up, down, left or right.",
+    "functionName": "countClusters",
+    "starterCode": "function countClusters(floor) {\n  // your code here\n}\n",
+    "tests": [
+      { "args": [["##..", "#..#", "...#"]], "expected": 2 },
+      { "args": [["#.#", ".#.", "#.#"]], "expected": 5 },
+      { "args": [["....", "...."]], "expected": 0 },
+      { "args": [["###", "#.#", "###"]], "expected": 1 },
+      { "args": [[]], "expected": 0 }
+    ],
+    "swagItem": "Standing desk stuck halfway up"
+  }
+]

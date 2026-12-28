@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { DRINKS, RANKS, drinksForRank, formatTime, rankIndexForSwag } from './config'
+import { DIFFICULTIES, DRINKS, RANKS, drinksForRank, formatTime, rankIndexForSwag } from './config'
 import { PROBLEMS } from './problems'
 import { useGame } from './store'
 
@@ -8,6 +8,13 @@ describe('career ladder', () => {
     expect(RANKS[rankIndexForSwag(0)].title).toBe('Intern')
     expect(RANKS[rankIndexForSwag(3)].title).toBe('Junior Developer')
     expect(RANKS[rankIndexForSwag(999)].title).toBe('CTO')
+  })
+
+  it('problems get harder as you climb the ladder', () => {
+    expect(RANKS[0].difficulty).toBe('easy')
+    expect(RANKS[1].difficulty).toBe('easy')
+    const levels = RANKS.map((r) => DIFFICULTIES.indexOf(r.difficulty))
+    for (let i = 2; i < levels.length; i++) expect(levels[i]).toBeGreaterThan(levels[i - 1])
   })
 
   it('formats the timer as m:ss', () => {
@@ -86,5 +93,29 @@ describe('game loop', () => {
     expect(s.swag).toBe(1)
     expect(s.currentProblemId).toBeNull()
     expect(s.caffeineEndsAt).toBeNull()
+  })
+})
+
+describe('problems.json', () => {
+  it('every problem is well formed', () => {
+    const ids = new Set<string>()
+    for (const p of PROBLEMS) {
+      expect(ids.has(p.id), `duplicate id ${p.id}`).toBe(false)
+      ids.add(p.id)
+      expect(DIFFICULTIES).toContain(p.difficulty)
+      for (const field of ['title', 'story', 'functionName', 'starterCode', 'swagItem'] as const) {
+        expect(typeof p[field], `${p.id}.${field}`).toBe('string')
+      }
+      expect(p.starterCode, `${p.id} starter code`).toContain(`function ${p.functionName}(`)
+      expect(p.story, `${p.id} story`).toContain(p.functionName)
+      expect(p.tests.length, `${p.id} tests`).toBeGreaterThan(0)
+      for (const t of p.tests) expect(Array.isArray(t.args), `${p.id} test args`).toBe(true)
+    }
+  })
+
+  it('has problems at every difficulty', () => {
+    for (const d of DIFFICULTIES) {
+      expect(PROBLEMS.some((p) => p.difficulty === d), d).toBe(true)
+    }
   })
 })
